@@ -1,0 +1,500 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="晚安 · 定时关机" Width="530" Height="618"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" ResizeMode="CanMinimize" FontFamily="Microsoft YaHei UI"
+        Foreground="#F5F6FF" FontSize="14" TextOptions.TextFormattingMode="Ideal"
+        UseLayoutRounding="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Dim" Color="#B3BEDB"/>
+    <SolidColorBrush x:Key="FieldEdge" Color="#303F62"/>
+    <SolidColorBrush x:Key="Lilac" Color="#CECAFF"/>
+    <LinearGradientBrush x:Key="Bright" StartPoint="0,0.15" EndPoint="1,0.85">
+      <GradientStop Color="#A6C9FF" Offset="0"/>
+      <GradientStop Color="#B2B8FF" Offset="0.48"/>
+      <GradientStop Color="#CBAFFF" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Rim" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#46597F" Offset="0"/>
+      <GradientStop Color="#344467" Offset="0.42"/>
+      <GradientStop Color="#2B3858" Offset="0.82"/>
+      <GradientStop Color="#314062" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="BrightRim" StartPoint="0,0" EndPoint="0.02,1">
+      <GradientStop Color="#E7ECFF" Offset="0"/>
+      <GradientStop Color="#C4CFFF" Offset="0.32"/>
+      <GradientStop Color="#A69AF5" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="KeyFace" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#2B395C" Offset="0"/>
+      <GradientStop Color="#1D2844" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Inset" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="#060C20" Offset="0"/>
+      <GradientStop Color="#1D2847" Offset="0.62"/>
+      <GradientStop Color="#42527B" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SelectedFace" StartPoint="0,0" EndPoint="0.35,1">
+      <GradientStop Color="#4D5C96" Offset="0"/>
+      <GradientStop Color="#3B4477" Offset="0.55"/>
+      <GradientStop Color="#30355D" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SelectedRim" StartPoint="0,0" EndPoint="0.1,1">
+      <GradientStop Color="#C5D0FF" Offset="0"/>
+      <GradientStop Color="#96A9FA" Offset="0.48"/>
+      <GradientStop Color="#AD9BFF" Offset="1"/>
+    </LinearGradientBrush>
+    <Style x:Key="FocusRing" TargetType="Control">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border CornerRadius="14" Margin="-2" BorderThickness="2" BorderBrush="#F2E5FF"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Button" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#EBEEFC"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <!-- The hit area stays still as the face rises off its base. -->
+            <Grid Background="Transparent">
+              <Border x:Name="Base" Background="{TemplateBinding BorderBrush}" CornerRadius="13" Margin="0,2,0,0"/>
+              <Grid x:Name="Face" Margin="0,0,0,1" IsHitTestVisible="False">
+                <Border x:Name="Shell" Background="{TemplateBinding Background}" BorderBrush="{StaticResource Rim}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="13"/>
+                <Border x:Name="Selected" Opacity="0" Background="{StaticResource SelectedFace}" CornerRadius="13"
+                        BorderBrush="{StaticResource SelectedRim}" BorderThickness="1"/>
+                <Border x:Name="Light" Opacity="0" CornerRadius="13" BorderThickness="1" BorderBrush="#8EB8D3FF">
+                  <Border.Background>
+                    <LinearGradientBrush StartPoint="0.35,0" EndPoint="0.55,1">
+                      <GradientStop Color="#42F0F6FF" Offset="0"/>
+                      <GradientStop Color="#15ACBDFF" Offset="1"/>
+                    </LinearGradientBrush>
+                  </Border.Background>
+                </Border>
+                <Border x:Name="Shade" Background="#4008112D" Opacity="0" CornerRadius="13"/>
+                <ContentPresenter x:Name="Label" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Grid>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="BorderThickness" Value="0">
+                <Setter TargetName="Base" Property="Visibility" Value="Collapsed"/>
+                <Setter TargetName="Face" Property="Margin" Value="0"/>
+                <Setter TargetName="Light" Property="BorderBrush" Value="#36CFDBFF"/>
+                <Setter TargetName="Light" Property="Background" Value="#20CDD9FF"/>
+              </Trigger>
+              <Trigger Property="BorderThickness" Value="2">
+                <Setter TargetName="Shell" Property="BorderThickness" Value="1"/>
+                <Setter TargetName="Shell" Property="BorderBrush" Value="{StaticResource BrightRim}"/>
+                <Setter TargetName="Base" Property="Effect">
+                  <Setter.Value>
+                    <DropShadowEffect Color="#5753CF" BlurRadius="18" ShadowDepth="3" Opacity="0.22"/>
+                  </Setter.Value>
+                </Setter>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.46"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Caption" TargetType="Button" BasedOn="{StaticResource Button}">
+      <Setter Property="Width" Value="35"/>
+      <Setter Property="Height" Value="33"/>
+      <Setter Property="Margin" Value="1,0"/>
+      <Setter Property="Foreground" Value="#E1E8FF"/>
+    </Style>
+    <Style x:Key="Tab" TargetType="Button" BasedOn="{StaticResource Button}">
+      <Setter Property="FontWeight" Value="DemiBold"/>
+      <Setter Property="Foreground" Value="#F4F5FF"/>
+      <Setter Property="FontSize" Value="14.5"/>
+    </Style>
+    <Style x:Key="Key" TargetType="Button" BasedOn="{StaticResource Button}">
+      <Setter Property="Background" Value="{StaticResource KeyFace}"/>
+      <Setter Property="BorderBrush" Value="#0A1125"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style x:Key="Chip" TargetType="Button" BasedOn="{StaticResource Key}">
+      <Setter Property="Foreground" Value="#F5F6FF"/>
+      <Setter Property="Margin" Value="5,0"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+    <Style x:Key="Big" TargetType="Button" BasedOn="{StaticResource Key}">
+      <Setter Property="Background" Value="{StaticResource Bright}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="BorderBrush" Value="#736DC3"/>
+      <Setter Property="Foreground" Value="#14183C"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Height" Value="54"/>
+    </Style>
+    <Style x:Key="Link" TargetType="Button" BasedOn="{StaticResource Button}">
+      <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Padding" Value="8,0"/>
+    </Style>
+    <Style x:Key="Value" TargetType="TextBox">
+      <Setter Property="FontFamily" Value="Segoe UI"/>
+      <Setter Property="FontSize" Value="28"/>
+      <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="CaretBrush" Value="White"/>
+      <Setter Property="Foreground" Value="#F3F4FF"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="SelectionBrush" Value="Transparent"/>
+      <Setter Property="SelectionOpacity" Value="0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Width" Value="58"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Height" Value="48"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="TextAlignment" Value="Center"/>
+      <Setter Property="MaxLength" Value="2"/>
+      <Setter Property="InputMethod.IsInputMethodEnabled" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Grid Background="Transparent">
+              <Border x:Name="Input" Background="#BAB4FF" Height="2" Width="25" CornerRadius="1" VerticalAlignment="Bottom" Margin="0,0,0,5" Opacity="0"/>
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <ContentPresenter VerticalAlignment="Center" Margin="0,0,52,0"/>
+              <Grid Width="44" Height="25" HorizontalAlignment="Right">
+                <Border CornerRadius="13" Background="#283553" BorderBrush="{StaticResource Inset}" BorderThickness="1"/>
+                <Border x:Name="Lit" Opacity="0" Background="#877DE3" BorderBrush="#B2ACFF" CornerRadius="13" BorderThickness="1"/>
+                <Border x:Name="Light" Opacity="0" Background="#2DFFFFFF" CornerRadius="13"/>
+                <Ellipse x:Name="Handle" Fill="#F6F7FF" Width="17" Height="17" HorizontalAlignment="Left" Margin="4,0,0,0">
+                  <Ellipse.Effect><DropShadowEffect Color="#0A0E29" ShadowDepth="1.5" BlurRadius="3" Opacity="0.7"/></Ellipse.Effect>
+                </Ellipse>
+              </Grid>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Line" TargetType="Path">
+      <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/>
+      <Setter Property="StrokeThickness" Value="1.55"/>
+      <Setter Property="StrokeLineJoin" Value="Round"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Stretch" Value="Uniform"/>
+      <Setter Property="Width" Value="16"/>
+      <Setter Property="Height" Value="16"/>
+    </Style>
+    <Style x:Key="Note" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Dim}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+  </Window.Resources>
+  <Viewbox Stretch="Uniform">
+    <Grid Width="530" Height="618" x:Name="Frame">
+      <Border Margin="15" Background="#101629" CornerRadius="26">
+        <Border.Effect><DropShadowEffect Color="#00020D" ShadowDepth="4" BlurRadius="22" Opacity="0.72"/></Border.Effect>
+      </Border>
+      <Grid x:Name="Surface" Margin="15">
+        <Grid.Background>
+          <LinearGradientBrush StartPoint="0.3,0.4" EndPoint="0.55,1">
+            <GradientStop Color="#192442" Offset="0"/>
+            <GradientStop Color="#131D38" Offset="0.6"/>
+            <GradientStop Color="#0F162E" Offset="1"/>
+          </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.Clip><RectangleGeometry Rect="0,0,500,588" RadiusX="26" RadiusY="26"/></Grid.Clip>
+        <Grid x:Name="Hero" Height="241" VerticalAlignment="Top" Background="#0D1A40">
+          <Image x:Name="Harbor" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <Rectangle>
+            <Rectangle.Fill>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#55081027" Offset="0"/>
+                <GradientStop Color="#00081027" Offset="0.23"/>
+                <GradientStop Color="#00192442" Offset="0.78"/>
+                <GradientStop Color="#CC192442" Offset="0.96"/>
+                <GradientStop Color="#FF192442" Offset="1"/>
+              </LinearGradientBrush>
+            </Rectangle.Fill>
+          </Rectangle>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="28,19,0,0" Height="26">
+            <Canvas Width="26" Height="24">
+              <Path Fill="#C7C4FF" Data="M 12,1.5 C 1,1 -2,14 5,20 C 12,26 22,21 23,13 C 18,19 9,16 8.5,9 C 8.3,5.5 10,3 12,1.5 Z"/>
+              <Path Fill="#FFE6AE" Data="M18,0 Q18.5,5 23.5,5.5 Q18.5,6 18,11 Q17.5,6 12.5,5.5 Q17.5,5 18,0 Z"/>
+            </Canvas>
+            <TextBlock Text="晚安" FontWeight="Bold" FontSize="17" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            <Border Background="#596F8AC6" Width="1" Height="13" Margin="12,2,12,0"/>
+            <TextBlock Text="定时关机" Foreground="#C6D2F2" FontSize="13" VerticalAlignment="Center" Margin="0,1,0,0"/>
+            <TextBlock x:Name="PreviewMark" Text="预览模式" Visibility="Collapsed" Foreground="#FFE4A9"
+                       FontSize="12" VerticalAlignment="Center" Margin="12,1,0,0"/>
+          </StackPanel>
+          <Grid Margin="25,52,0,0" Height="88" VerticalAlignment="Top" HorizontalAlignment="Left" ClipToBounds="True">
+            <TextBlock x:Name="Digits" FontSize="66" FontFamily="Segoe UI" FontWeight="Light" Text="00:30:00"
+                       Foreground="#FFFFFF" Typography.NumeralAlignment="Tabular"/>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Margin="31,144,0,0" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left">
+            <Path x:Name="WhenIcon" Style="{StaticResource Line}" Stroke="#D1D9FF" Width="15" Height="15"
+                  Data="M10 1 A9 9 0 1 0 10.01 1 M10 5 L10 10 13.5 12" Margin="0,1,8,0"/>
+            <TextBlock x:Name="When" FontSize="14" Foreground="#ECF0FF" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,15,17,0">
+          <Button x:Name="Options" ToolTip="计时设置" AutomationProperties.Name="计时设置" Style="{StaticResource Caption}">
+            <Path Style="{StaticResource Line}" Width="17" Height="17"
+                  Data="M2 5 H5 M10 5 H20 M2 15 H12 M17 15 H20 M7.5 2.5 A2.5 2.5 0 1 0 7.51 2.5 M14.5 12.5 A2.5 2.5 0 1 0 14.51 12.5"/>
+          </Button>
+          <Button x:Name="Minimize" ToolTip="最小化" AutomationProperties.Name="最小化" Style="{StaticResource Caption}">
+            <Path Stroke="#ECF2FF" StrokeThickness="1.5" Data="M1 4 H14" Height="8"/>
+          </Button>
+          <Button x:Name="Close" ToolTip="退出" AutomationProperties.Name="关闭" Style="{StaticResource Caption}">
+            <Path Style="{StaticResource Line}" Width="13" Height="13" Data="M1 1 L13 13 M1 13 L13 1"/>
+          </Button>
+        </StackPanel>
+
+        <Grid x:Name="Editor" Margin="28,229,28,17">
+          <Border Background="#0C1328" BorderBrush="#2B3A5B" BorderThickness="1" CornerRadius="18"
+                  Height="51" VerticalAlignment="Top" Padding="4">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid x:Name="ModePill" IsHitTestVisible="False">
+                <Border CornerRadius="13" Margin="0" Background="{StaticResource SelectedFace}"
+                        BorderThickness="1" BorderBrush="#6375B0"/>
+              </Grid>
+              <Button x:Name="Duration" Style="{StaticResource Tab}" AutomationProperties.Name="倒计时">
+                <StackPanel Orientation="Horizontal">
+                  <Path Style="{StaticResource Line}" Data="M10 4 A8 8 0 1 0 10.01 4 M10 12 L13.5 8.5 M7 1 H13 M10 1 V3 M16 6 L18 4"/>
+                  <TextBlock Margin="8,0,0,0" Text="倒计时"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="Absolute" Grid.Column="1" Style="{StaticResource Tab}" AutomationProperties.Name="指定时间">
+                <StackPanel Orientation="Horizontal">
+                  <Path Style="{StaticResource Line}" Data="M10 1 A9 9 0 1 0 10.01 1 M10 5 V10 L14 12"/>
+                  <TextBlock Margin="8,0,0,0" Text="指定时间"/>
+                </StackPanel>
+              </Button>
+            </Grid>
+          </Border>
+
+          <Border x:Name="Field" CornerRadius="18" Height="92" VerticalAlignment="Top" Margin="0,63,0,0"
+                  BorderThickness="1" BorderBrush="{StaticResource FieldEdge}" Background="#0F1830">
+            <Grid>
+              <Border CornerRadius="17" BorderThickness="0" IsHitTestVisible="False">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#0F1830" Offset="0"/>
+                    <GradientStop Color="#17223F" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+              </Border>
+              <Button x:Name="Minus" Width="47" Height="45" HorizontalAlignment="Left" Margin="10,0,0,0" Style="{StaticResource Key}"
+                      ToolTip="减少 5 分钟" AutomationProperties.Name="减少 5 分钟">
+                <Path Stroke="#E4EAFF" Data="M1 7 H15" Height="14" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+              </Button>
+              <Grid x:Name="TimeEditors" Width="300" Background="Transparent" ClipToBounds="True">
+                <StackPanel x:Name="DurationBox" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                  <Grid x:Name="MinutesColumn" Background="Transparent">
+                    <Grid Height="48" VerticalAlignment="Center">
+                      <TextBox x:Name="Minutes" Text="30" MaxLength="4" Style="{StaticResource Value}" Width="54" AutomationProperties.Name="分钟数" ToolTip="输入 1 到 1440 分钟，上下键微调"/>
+                    </Grid>
+                  </Grid>
+                  <TextBlock Text="分钟" Foreground="#B5BED9" VerticalAlignment="Center" FontSize="15" Margin="3,5,6,0"/>
+                </StackPanel>
+                <StackPanel x:Name="AbsoluteBox" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+                  <Grid x:Name="HourColumn" Background="Transparent">
+                    <Grid Height="48" VerticalAlignment="Center">
+                      <TextBox x:Name="Hour" Text="23" Style="{StaticResource Value}" AutomationProperties.Name="小时" ToolTip="小时，00 到 23"/>
+                    </Grid>
+                  </Grid>
+                  <TextBlock Text=":" FontFamily="Segoe UI" Foreground="#B4C1DF" FontSize="26" VerticalAlignment="Center" Margin="0,-3,0,0"/>
+                  <Grid x:Name="MinuteColumn" Background="Transparent">
+                    <Grid Height="48" VerticalAlignment="Center">
+                      <TextBox x:Name="Minute" Text="00" Style="{StaticResource Value}" AutomationProperties.Name="分" ToolTip="分钟，00 到 59"/>
+                    </Grid>
+                  </Grid>
+                </StackPanel>
+                <Grid x:Name="Scale" Height="42" VerticalAlignment="Bottom" Background="Transparent"
+                      Visibility="Collapsed" Cursor="SizeWE" Focusable="True" FocusVisualStyle="{x:Null}"
+                      ToolTip="左右拖动、点击刻度或滚动鼠标滚轮，方向键微调" AutomationProperties.Name="时间尺"/>
+                <Image x:Name="LeavingTime" IsHitTestVisible="False" Opacity="0"/>
+              </Grid>
+              <Button x:Name="Plus" Width="47" Height="45" HorizontalAlignment="Right" Margin="0,0,10,0" Style="{StaticResource Key}"
+                      ToolTip="增加 5 分钟" AutomationProperties.Name="增加 5 分钟">
+                <Path Stroke="#E4EAFF" Data="M1 8 H15 M8 1 V15" Height="16" StrokeThickness="2.1" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+              </Button>
+            </Grid>
+          </Border>
+          <UniformGrid Rows="1" Height="45" VerticalAlignment="Top" Margin="-5,167,-5,0">
+            <Button x:Name="Quick0" Style="{StaticResource Chip}"/>
+            <Button x:Name="Quick1" Style="{StaticResource Chip}"/>
+            <Button x:Name="Quick2" Style="{StaticResource Chip}"/>
+            <Button x:Name="Quick3" Style="{StaticResource Chip}"/>
+          </UniformGrid>
+          <Button x:Name="Start" Style="{StaticResource Big}" VerticalAlignment="Top" Margin="0,228,0,0">
+            <StackPanel Orientation="Horizontal">
+              <Path Fill="#171B3D" Data="M2 2 Q2 0 4 1 L15 7 Q17 8 15 9 L4 15 Q2 16 2 14 Z" VerticalAlignment="Center" Margin="0,1,10,0"/>
+              <TextBlock x:Name="StartLabel" Text="开始计时"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="Reminder" VerticalAlignment="Bottom" HorizontalAlignment="Left" Style="{StaticResource Link}" Margin="-7,0,0,0"
+                  ToolTip="计时设置">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Line}" Width="14" Height="14" Margin="0,0,7,0"
+                    Data="M3 14 Q5 12 5 9 V7 A5 5 0 0 1 15 7 V9 Q15 12 17 14 Z M8 17 Q10 20 12 17 M10 0 V2"/>
+              <TextBlock x:Name="ReminderLabel" Text="关机前 1 分钟提醒"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="Immediate" VerticalAlignment="Bottom" HorizontalAlignment="Right" Style="{StaticResource Link}" Margin="0,0,-7,0"
+                  AutomationProperties.Name="立即关机">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Line}" Width="14" Height="14" Data="M10 0 V9 M5 3 A8 8 0 1 0 15 3" Margin="0,0,7,0"/>
+              <TextBlock Text="立即关机"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+
+        <Grid x:Name="Running" Visibility="Collapsed" Margin="28,253,28,17">
+          <StackPanel>
+            <Grid Height="36">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#79E0B9" Margin="2,1,10,0"/>
+                <TextBlock x:Name="Status" Text="正在计时" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              </StackPanel>
+              <TextBlock x:Name="Percent" Foreground="{StaticResource Lilac}" FontFamily="Segoe UI"
+                         FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            </Grid>
+            <Grid Height="7" Margin="0,12,0,0">
+              <Border CornerRadius="4" Background="#29314D"/>
+              <Border x:Name="Progress" Background="{StaticResource Bright}" HorizontalAlignment="Left" CornerRadius="4"/>
+            </Grid>
+            <TextBlock x:Name="Hint" Margin="0,15,0,0" Foreground="{StaticResource Dim}" FontSize="13.5" Height="41" TextWrapping="Wrap"/>
+            <UniformGrid Rows="1" Height="47" Margin="-5,15,-5,0">
+              <Button Style="{StaticResource Chip}" x:Name="More5" Content="+ 5 分钟"/>
+              <Button Style="{StaticResource Chip}" x:Name="More10" Content="+ 10 分钟"/>
+              <Button Style="{StaticResource Chip}" x:Name="More30" Content="+ 30 分钟"/>
+            </UniformGrid>
+          </StackPanel>
+          <Grid VerticalAlignment="Top" Margin="0,208,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="0.85*"/><ColumnDefinition Width="1.15*"/></Grid.ColumnDefinitions>
+            <Button x:Name="Pause" Style="{StaticResource Chip}" Margin="0,0,7,0" FontSize="16">
+              <StackPanel Orientation="Horizontal">
+                <Path x:Name="PauseIcon" Fill="#CDD3EF" Data="M1 0 H5 V14 H1 Z M10 0 H14 V14 H10 Z" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                <TextBlock x:Name="PauseLabel" Text="暂停"/>
+              </StackPanel>
+            </Button>
+            <Button x:Name="Cancel" Grid.Column="1" Style="{StaticResource Big}" Margin="7,0,0,0" Content="取消关机"/>
+          </Grid>
+          <Button x:Name="ToTray" HorizontalAlignment="Center" VerticalAlignment="Bottom" Style="{StaticResource Link}">
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Line}" Width="15" Height="15" Data="M10 1 V12 M5 7 L10 12 15 7 M2 12 V17 H18 V12" Margin="0,1,8,0"/>
+              <TextBlock Text="收起到系统托盘"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+
+        <Grid x:Name="Settings" Visibility="Collapsed" Margin="28,232,28,25">
+          <StackPanel>
+            <TextBlock Text="计时设置" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,3"/>
+            <Grid Height="59">
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="时间输入方式" Foreground="#EFF1FF" FontSize="15"/>
+                <TextBlock x:Name="PickerHint" Style="{StaticResource Note}"/>
+              </StackPanel>
+              <Border Width="218" Height="42" HorizontalAlignment="Right" Background="#0C1328" BorderBrush="#324469"
+                      BorderThickness="1" CornerRadius="15" Padding="3">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <Grid x:Name="PickerPill" IsHitTestVisible="False">
+                    <Border CornerRadius="11" Background="{StaticResource SelectedFace}" BorderThickness="1" BorderBrush="#7286C6"/>
+                  </Grid>
+                  <Button x:Name="Wheels" Style="{StaticResource Tab}" AutomationProperties.Name="双列滚轮" FontSize="13">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Style="{StaticResource Line}" Data="M4 0 H7 M12 0 H15 M2 5 H9 V11 H2 Z M10 5 H17 V11 H10 Z M4 16 H7 M12 16 H15" Width="15" Height="15"/>
+                      <TextBlock Margin="6,0,0,0" Text="双列滚轮"/>
+                    </StackPanel>
+                  </Button>
+                  <Button x:Name="Ruler" Grid.Column="1" Style="{StaticResource Tab}" AutomationProperties.Name="时间尺" FontSize="13">
+                    <StackPanel Orientation="Horizontal">
+                      <Path Style="{StaticResource Line}" Data="M1 5 V12 M5 7 V10 M9 2 V15 M13 7 V10 M17 5 V12" Width="16"/>
+                      <TextBlock Margin="6,0,0,0" Text="时间尺"/>
+                    </StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+            </Grid>
+            <Border Height="1" Background="#2B3858"/>
+            <CheckBox x:Name="Notify" IsChecked="True" Style="{StaticResource Switch}" Height="57">
+              <StackPanel>
+                <TextBlock Text="关机前 1 分钟提醒" Foreground="#EFF1FF" FontSize="15"/>
+                <TextBlock Text="自动显示窗口，方便取消或延时" Style="{StaticResource Note}"/>
+              </StackPanel>
+            </CheckBox>
+            <Border Height="1" Background="#26304B"/>
+            <CheckBox x:Name="Awake" IsChecked="True" Style="{StaticResource Switch}" Height="57">
+              <StackPanel>
+                <TextBlock Text="计时期间防止自动睡眠" Foreground="#EFF1FF" FontSize="15"/>
+                <TextBlock Text="屏幕可正常熄灭，暂停或结束后自动恢复" Style="{StaticResource Note}"/>
+              </StackPanel>
+            </CheckBox>
+            <Border Height="1" Background="#26304B"/>
+            <CheckBox x:Name="Only" Style="{StaticResource Switch}" Height="57">
+              <StackPanel>
+                <TextBlock Text="仅提醒，不关机" Foreground="#EFF1FF" FontSize="15"/>
+                <TextBlock Text="时间到了只显示提醒，退出程序后重置" Style="{StaticResource Note}"/>
+              </StackPanel>
+            </CheckBox>
+          </StackPanel>
+          <Button x:Name="Done" Style="{StaticResource Big}" VerticalAlignment="Bottom" Content="完成"/>
+        </Grid>
+
+        <Grid x:Name="Dialog" Visibility="Collapsed" Background="#B4050918" KeyboardNavigation.TabNavigation="Cycle">
+          <Border x:Name="DialogCard" Width="390" CornerRadius="22" Padding="24" VerticalAlignment="Center"
+                  Background="#192441" BorderThickness="1" BorderBrush="{StaticResource Rim}">
+            <Border.Effect><DropShadowEffect Color="#030619" BlurRadius="28" ShadowDepth="8" Opacity="0.6"/></Border.Effect>
+            <StackPanel>
+              <TextBlock x:Name="DialogTitle" Text="现在关机？" FontSize="21" FontWeight="Bold"/>
+              <TextBlock x:Name="Message" Foreground="#C4CEE6" Margin="0,12,0,24" TextWrapping="Wrap" LineHeight="23"/>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Button x:Name="Back" Style="{StaticResource Chip}" Content="返回" Margin="0,0,6,0"/>
+                <Button x:Name="Confirm" Style="{StaticResource Big}" Height="44" FontSize="14" Margin="6,0,0,0" Grid.Column="1" Content="确认关机"/>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Border x:Name="WindowEdge" CornerRadius="26" IsHitTestVisible="False" BorderThickness="2">
+          <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0.22,0" EndPoint="0.46,1">
+              <GradientStop Color="#876F8CC7" Offset="0"/>
+              <GradientStop Color="#725673A9" Offset="0.32"/>
+              <GradientStop Color="#75405380" Offset="0.78"/>
+              <GradientStop Color="#8E4B5B85" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.BorderBrush>
+        </Border>
+      </Grid>
+    </Grid>
+  </Viewbox>
+</Window>
